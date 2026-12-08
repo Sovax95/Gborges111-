@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFRAHEAT PRO // MACRO EDITION 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Design Tokens: Preto Profundo, Branco Nuvem e Vermelho Sangue */
+    :root {
+      --bg-deep: #050507;
+      --bg-card: #0c0c10;
+      --bg-elevated: #14141b;
+      --border-subtle: #1f1f29;
+      --border-active: #dc2626;
+      --blood-red: #dc2626;
+      --blood-crimson: #991b1b;
+      --blood-glow: rgba(220, 38, 38, 0.22);
+      --cloud-white: #f8fafc;
+      --cloud-muted: #94a3b8;
+      --cloud-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--cloud-white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      padding: 14px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(180deg, #10080a 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--blood-red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(220, 38, 38, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--blood-glow);
+      animation: logoPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(220, 38, 38, 0.25); border-color: rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 24px rgba(220, 38, 38, 0.6); border-color: #dc2626; }
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--cloud-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pro-badge {
+      background: var(--blood-red);
+      color: var(--cloud-white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--cloud-muted);
+      margin-top: 2px;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      color: var(--cloud-white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blood-red);
+      box-shadow: 0 0 8px var(--blood-red);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .btn-icon {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--cloud-white);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--blood-red);
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--blood-red);
+      border-color: var(--blood-red);
+      color: var(--cloud-white);
+    }
+
+    .btn-primary:hover {
+      background: #b91c1c;
+    }
+
+    /* CONTROLS PANEL */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blood-red);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-controls {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--cloud-muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    select, input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--cloud-white);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--blood-red);
+    }
+
+    .inject-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .toast-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid var(--blood-red);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--cloud-white);
+    }
+
+    /* THESIS BANNER */
+    .thesis-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: rgba(220, 38, 38, 0.07);
+      border-left: 3px solid var(--blood-red);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--cloud-white);
+    }
+
+    .thesis-box span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--blood-red);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* KPI METRICS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blood-red), transparent);
+    }
+
+    .kpi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--cloud-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--cloud-white);
+      margin: 6px 0 3px;
+    }
+
+    .kpi-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--cloud-dim);
+    }
+
+    .accent-red { color: var(--blood-red); }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 8px;
+      color: var(--cloud-dim);
+      font-size: 0.67rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(31, 31, 41, 0.7);
+      vertical-align: middle;
+    }
+
+    tr.asset-row {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    tr.asset-row:hover {
+      background: rgba(220, 38, 38, 0.09);
+    }
+
+    tr.asset-row.active-row {
+      background: rgba(220, 38, 38, 0.16);
+      border-left: 3px solid var(--blood-red);
+    }
+
+    .ticker-main {
+      font-weight: 700;
+      color: var(--cloud-white);
+      font-size: 0.85rem;
+    }
+
+    .ticker-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: var(--cloud-muted);
+    }
+
+    .pill-corr {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.73rem;
+      background: rgba(248, 250, 252, 0.08);
+      color: var(--cloud-white);
+      border: 1px solid rgba(248, 250, 252, 0.16);
+    }
+
+    .pill-high {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.55);
+    }
+
+    /* CHARTS */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .charts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      height: 195px;
+      margin-top: 8px;
+      position: relative;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* GOOGLE NEWS FEED */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .news-item {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      transition: all 0.2s;
+    }
+
+    .news-item:hover {
+      border-color: var(--blood-red);
+      transform: translateX(2px);
+    }
+
+    .news-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--blood-red);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .news-title {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--cloud-white);
+    }
+
+    .op-readout {
+      background: #09090d;
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.77rem;
+      color: var(--cloud-white);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--cloud-dim);
+      padding: 6px 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            INFRAHEAT <span class="pro-badge">PRO // 2027</span>
+          </div>
+          <div class="brand-sub">VANGUARD ETFs &bull; TESE THE ECONOMIST 2027 &bull; YAHOO FINANCE + GOOGLE NEWS</div>
+        </div>
+      </div>
+
+      <div class="status-group">
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span id="feedStatus">YAHOO LIVE</span>
+        </div>
+        <button class="btn-icon" onclick="exportCSV()" title="Exportar Matriz CSV">CSV</button>
+        <button class="btn-icon btn-primary" onclick="refreshAll()">&#8635; SYNC</button>
+      </div>
+    </header>
+
+    <!-- CONTROLS -->
+    <section class="card">
+      <div class="section-kicker">
+        <span>01 // PARÂMETROS DA TESE MACRO 2027</span>
+        <span id="lastUpdate">--:--:--</span>
+      </div>
+
+      <div class="grid-controls">
+        <div class="field">
+          <label for="benchmarkSelect">Benchmark Base (Vanguard)</label>
+          <select id="benchmarkSelect" onchange="recomputeAll()">
+            <option value="VOO">VOO (S&amp;P 500 Core)</option>
+            <option value="VGT">VGT (Tech &amp; IA)</option>
+            <option value="EDV">EDV (Treasury Longo)</option>
+            <option value="VDE">VDE (Energia Física)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="regimeSelect">Regime Capa The Economist 2027</label>
+          <select id="regimeSelect" onchange="updateThesisBanner()">
+            <option value="ALL">Todos os Vetores (6 ETFs)</option>
+            <option value="ENERGY">Choque Energia &amp; Calor (VDE/VPU)</option>
+            <option value="RATES">Pressão Fiscal &amp; Juros (EDV/VGSH)</option>
+            <option value="AI">Backlash IA &amp; Robótica (VGT/VUG)</option>
+            <option value="GEO">Taiwan &amp; Defesa Industrial (VIS/VWO)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="windowSelect">Janela (Períodos)</label>
+          <select id="windowSelect" onchange="refreshAll()">
+            <option value="3mo">60 Pregões (3M)</option>
+            <option value="6mo" selected>120 Pregões (6M)</option>
+            <option value="1y">252 Pregões (1Y)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lagSelect">Janela Lead / Lag</label>
+          <select id="lagSelect" onchange="recomputeAll()">
+            <option value="5">&plusmn;5 Pregões</option>
+            <option value="8" selected>&plusmn;8 Pregões</option>
+            <option value="12">&plusmn;12 Pregões</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inject-row">
+        <input type="text" id="customTicker" placeholder="INJETAR TICKER VANGUARD / YAHOO (EX: VXUS, VNQ, BND, VGSH)" onkeydown="if(event.key==='Enter') addCustomTicker()" />
+        <button class="btn-icon btn-primary" onclick="addCustomTicker()">+ ADD</button>
+      </div>
+
+      <div class="toast-banner" id="toastBanner"></div>
+
+      <div class="thesis-box" id="thesisBanner">
+        <span>TESE ATIVA // THE WORLD AHEAD 2027 (ALL)</span>
+        Cruzamento integral entre energia física, estresse de títulos soberanos, cadeias industriais e exaustão de capex em IA.
+      </div>
+    </section>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Maior Assimetria (Lead/Lag)</div>
+        <div class="kpi-val" id="kpiTopAsset">--</div>
+        <div class="kpi-sub" id="kpiTopSub">Aguardando telemetria Yahoo...</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Z-Score Volatilidade Cesta</div>
+        <div class="kpi-val accent-red" id="kpiZScore">-- &sigma;</div>
+        <div class="kpi-sub" id="kpiZSub">Regime de dispersão macro</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Efficiency Ratio (KAMA)</div>
+        <div class="kpi-val" id="kpiEr">--%</div>
+        <div class="kpi-sub" id="kpiErSub">Relação sinal / ruído direcional</div>
+      </div>
+    </section>
+
+    <!-- ASSET MATRIX -->
+    <section class="card">
+      <div class="section-kicker">
+        <span>02 // MATRIZ DE ETFs VANGUARD &bull; CAPA THE ECONOMIST 2027</span>
+        <span>CLIQUE PARA INSPECIONAR</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ETF / Símbolo Capa 2027</th>
+              <th>Preço (USD)</th>
+              <th>Var. %</th>
+              <th>Corr (Lag 0)</th>
+              <th>Pico Corr</th>
+              <th>Lag Ótimo</th>
+            </tr>
+          </thead>
+          <tbody id="assetTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INSPECTOR CHARTS -->
+    <section class="charts-grid">
+      <div class="card">
+        <div class="section-kicker">
+          <span id="ccTitle">PERFIL CROSS-CORRELATION (LEAD - 0 + LAG)</span>
+          <span id="ccPeak" class="accent-red">Pico r = --</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="ccCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-kicker">
+          <span id="kamaTitle">SÉRIE NORMALIZADA &amp; KAMA ADAPTATIVA</span>
+          <span><span style="color:#f8fafc">&#9679; Preço</span> &nbsp;<span style="color:#dc2626">&#9679; KAMA</span></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="kamaCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATIONAL READOUT -->
+    <section class="op-readout" id="opReadout">
+      <strong style="color:#dc2626">LEITURA OPERACIONAL DO MOTOR:</strong> Inicializando conexão com Yahoo Finance...
+    </section>
+
+    <!-- GOOGLE NEWS PUBLIC RSS FEED -->
+    <section class="card">
+      <div class="section-kicker">
+        <span>03 // RADAR DE NOTÍCIAS PÚBLICAS (GOOGLE NEWS RSS LIVE)</span>
+        <span id="newsQueryTag">QUERY: VANGUARD ETF + MACRO 2027</span>
+      </div>
+      <div class="news-list" id="newsFeed">
+        <div class="news-item">
+          <div class="news-meta"><span>GOOGLE NEWS API</span><span>CARREGANDO...</span></div>
+          <div class="news-title">Buscando manchetes em tempo real relacionadas ao ETF e à tese selecionada...</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      INFRAHEAT PRO // ARQUITETURA ZERO-BACKEND &bull; DADOS: YAHOO FINANCE &amp; GOOGLE NEWS PUBLIC RSS &bull; USO ANALÍTICO
+    </footer>
+  </div>
+
+  <script>
+    // Catálogo dos ETFs Vanguard mapeados aos símbolos da capa The World Ahead 2027
+    const VANGUARD_2027 = [
+      {
+        symbol: "VOO",
+        name: "S&P 500 Core Benchmark",
+        thesis: "Base Líquida Global (Custo de Oportunidade R_I)",
+        regime: "ALL",
+        query: "Vanguard VOO S&P 500 outlook 2027",
+        fallbackPrice: 548.40
+      },
+      {
+        symbol: "VDE",
+        name: "Vanguard Energy ETF",
+        thesis: "Capa 2027: Chamas, Oriente Médio & Calor Extremo",
+        regime: "ENERGY",
+        query: "Vanguard VDE energy oil gas geopolitics 2027",
+        fallbackPrice: 131.85
+      },
+      {
+        symbol: "VPU",
+        name: "Vanguard Utilities ETF",
+        thesis: "Capa 2027: Rede Elétrica & Carga de Data Centers",
+        regime: "ENERGY",
+        query: "Vanguard VPU utilities power grid AI data centers",
+        fallbackPrice: 172.10
+      },
+      {
+        symbol: "EDV",
+        name: "Vanguard Extended Treasury",
+        thesis: "Capa 2027: Pressão Fiscal & Curva de Juros Soberanos",
+        regime: "RATES",
+        query: "Treasury yields bond market pressure Vanguard EDV",
+        fallbackPrice: 71.45
+      },
+      {
+        symbol: "VGT",
+        name: "Vanguard Info Tech ETF",
+        thesis: "Capa 2027: Cérebro de Circuitos & Backlash de Capex IA",
+        regime: "AI",
+        query: "Vanguard VGT technology AI stocks capex 2027",
+        fallbackPrice: 618.90
+      },
+      {
+        symbol: "VIS",
+        name: "Vanguard Industrials ETF",
+        thesis: "Capa 2027: Mísseis, Defesa & Reindustrialização",
+        regime: "GEO",
+        query: "Vanguard VIS industrials defense supply chain",
+        fallbackPrice: 264.30
+      },
+      {
+        symbol: "VHT",
+        name: "Vanguard Health Care ETF",
+        thesis: "Capa 2027: Pílulas Metabólicas & Demografia",
+        regime: "ALL",
+        query: "Vanguard VHT healthcare pharma GLP-1 outlook",
+        fallbackPrice: 276.60
+      }
+    ];
+
+    const THESIS_TEXTS = {
+      ALL: "Cruzamento integral entre energia física, estresse de títulos soberanos, cadeias industriais e exaustão de capex em IA.",
+      ENERGY: "Foco em Choque Energético & Calor Extremo: VDE e VPU atuam como lastro físico contra gargalos de geração elétrica.",
+      RATES: "Foco em Pressão Fiscal & Títulos Soberanos: EDV detecta drenagem de liquidez global antes da rotação em ações.",
+      AI: "Foco em Backlash de IA & Robótica: VGT monitora exaustão de múltiplos e retorno sobre capex pesado.",
+      GEO: "Foco em Risco Taiwan & Defesa: VIS captura reconfiguração industrial e cadeia de suprimentos."
+    };
+
+    let marketData = {};
+    let selectedSymbol = "VDE";
+
+    function showNotice(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 3600);
+    }
+
+    function updateThesisBanner() {
+      const reg = document.getElementById("regimeSelect").value;
+      document.getElementById("thesisBanner").innerHTML =
+        `<span>TESE ATIVA // THE WORLD AHEAD 2027 (${reg})</span>${THESIS_TEXTS[reg]}`;
+      recomputeAll();
+    }
+
+    // Busca séries históricas no Yahoo Finance via proxies públicos com fallback automático
+    async function fetchYahooSeries(symbol, range) {
+      const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`;
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`
+      ];
+
+      for (const url of proxies) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const result = json?.chart?.result?.[0];
+          const closes = result?.indicators?.quote?.[0]?.close?.filter(v => typeof v === "number");
+          if (closes && closes.length >= 20) {
+            return {
+              closes,
+              price: closes[closes.length - 1],
+              prevClose: closes[closes.length - 2] || closes[closes.length - 1],
+              live: true
+            };
+          }
+        } catch (e) {
+          // Segue para próximo proxy ou fallback determinístico
+        }
+      }
+      return null;
+    }
+
+    // Fallback determinístico calibrado para garantir preview funcional mesmo em sandbox/CORS restrito
+    function generateSyntheticSeries(basePrice, seedIndex, range) {
+      const len = range === "3mo" ? 60 : (range === "1y" ? 252 : 120);
+      const closes = [];
+      let p = basePrice * 0.91;
+      for (let i = 0; i < len; i++) {
+        const macroCycle = Math.sin((i + seedIndex * 5) * 0.13) * 0.009;
+        const lagWave = Math.cos((i * 0.27) + seedIndex * 1.4) * 0.0065;
+        p = p * (1 + 0.0008 + macroCycle + lagWave);
+        closes.push(Number(p.toFixed(2)));
+      }
+      return {
+        closes,
+        price: closes[closes.length - 1],
+        prevClose: closes[closes.length - 2],
+        live: false
+      };
+    }
+
+    function toLogReturns(prices) {
+      const r = [];
+      for (let i = 1; i < prices.length; i++) {
+        r.push(Math.log(prices[i] / prices[i - 1]));
+      }
+      return r;
+    }
+
+    function pearson(x, y) {
+      const n = Math.min(x.length, y.length);
+      if (n < 5) return 0;
+      let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        sx += x[i];
+        sy += y[i];
+        sxx += x[i] * x[i];
+        syy += y[i] * y[i];
+        sxy += x[i] * y[i];
+      }
+      const num = n * sxy - sx * sy;
+      const den = Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy));
+      return den === 0 ? 0 : num / den;
+    }
+
+    function crossCorrelation(benchRet, assetRet, maxLag) {
+      const profile = [];
+      let best = { lag: 0, r: -2 };
+      let rZero = 0;
+
+      for (let lag = -maxLag; lag <= maxLag; lag++) {
+        const bx = [], ay = [];
+        for (let i = 0; i < benchRet.length; i++) {
+          const j = i + lag;
+          if (j >= 0 && j < assetRet.length) {
+            bx.push(benchRet[i]);
+            ay.push(assetRet[j]);
+          }
+        }
+        const r = pearson(bx, ay);
+        profile.push({ lag, r });
+        if (lag === 0) rZero = r;
+        if (Math.abs(r) > Math.abs(best.r)) {
+          best = { lag, r };
+        }
+      }
+      return { profile, rZero, best };
+    }
+
+    // Kaufman Adaptive Moving Average (KAMA) + Efficiency Ratio
+    function computeKAMA(prices, period = 10) {
+      if (prices.length <= period) return { kama: [...prices], er: 0.42 };
+      const kama = new Array(prices.length).fill(prices[0]);
+      const fastSC = 2 / (2 + 1);
+      const slowSC = 2 / (30 + 1);
+      let lastER = 0;
+
+      for (let i = period; i < prices.length; i++) {
+        const change = Math.abs(prices[i] - prices[i - period]);
+        let volatility = 0;
+        for (let k = i - period + 1; k <= i; k++) {
+          volatility += Math.abs(prices[k] - prices[k - 1]);
+        }
+        const er = volatility === 0 ? 0 : change / volatility;
+        lastER = er;
+        const sc = Math.pow(er * (fastSC - slowSC) + slowSC, 2);
+        kama[i] = kama[i - 1] + sc * (prices[i] - kama[i - 1]);
+      }
+      return { kama, er: lastER };
+    }
+
+    function computeVolatilityZScore(returns) {
+      if (returns.length < 25) return 0;
+      const recent = returns.slice(-15);
+      const std = arr => {
+        const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+        return Math.sqrt(arr.reduce((a, b) => a + Math.pow(b - m, 2), 0) / arr.length);
+      };
+      const curVol = std(recent);
+      const rollingVols = [];
+      for (let i = 15; i <= returns.length; i++) {
+        rollingVols.push(std(returns.slice(i - 15, i)));
+      }
+      const meanVol = rollingVols.reduce((a, b) => a + b, 0) / rollingVols.length;
+      const stdVol = std(rollingVols);
+      return stdVol === 0 ? 0 : (curVol - meanVol) / stdVol;
+    }
+
+    async function refreshAll() {
+      const range = document.getElementById("windowSelect").value;
+      const statusEl = document.getElementById("feedStatus");
+      statusEl.textContent = "SYNC YAHOO...";
+
+      // Carrega imediatamente séries sintéticas para renderização instantânea no preview
+      VANGUARD_2027.forEach((item, idx) => {
+        if (!marketData[item.symbol]) {
+          marketData[item.symbol] = generateSyntheticSeries(item.fallbackPrice, idx + 1, range);
+        }
+      });
+      recomputeAll();
+
+      let liveCount = 0;
+      await Promise.all(VANGUARD_2027.map(async (item, idx) => {
+        const data = await fetchYahooSeries(item.symbol, range);
+        if (data) {
+          marketData[item.symbol] = data;
+          liveCount++;
+        } else {
+          marketData[item.symbol] = generateSyntheticSeries(item.fallbackPrice, idx + 1, range);
+        }
+      }));
+
+      statusEl.textContent = liveCount === 0
+        ? "MODO SIMULADO"
+        : `YAHOO LIVE (${liveCount}/${VANGUARD_2027.length})`;
+      document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString("pt-BR");
+
+      recomputeAll();
+      fetchGoogleNews(selectedSymbol);
+    }
+
+    function recomputeAll() {
+      const benchSym = document.getElementById("benchmarkSelect").value;
+      const regime = document.getElementById("regimeSelect").value;
+      const maxLag = parseInt(document.getElementById("lagSelect").value, 10);
+
+      const benchObj = marketData[benchSym];
+      if (!benchObj) return;
+      const benchRet = toLogReturns(benchObj.closes);
+
+      const tbody = document.getElementById("assetTableBody");
+      tbody.innerHTML = "";
+
+      let topAsym = null;
+      const zScores = [];
+
+      VANGUARD_2027.forEach(item => {
+        if (regime !== "ALL" && item.regime !== regime && item.symbol !== benchSym) return;
+        const d = marketData[item.symbol];
+        if (!d) return;
+
+        const ret = toLogReturns(d.closes);
+        const cc = crossCorrelation(benchRet, ret, maxLag);
+        const z = computeVolatilityZScore(ret);
+        zScores.push(z);
+
+        if (item.symbol !== benchSym) {
+          if (!topAsym || Math.abs(cc.best.r) > Math.abs(topAsym.cc.best.r)) {
+            topAsym = { item, cc };
+          }
+        }
+
+        const pct = ((d.price - d.prevClose) / d.prevClose) * 100;
+        const tr = document.createElement("tr");
+        tr.className = "asset-row" + (item.symbol === selectedSymbol ? " active-row" : "");
+        tr.onclick = () => {
+          selectedSymbol = item.symbol;
+          recomputeAll();
+          fetchGoogleNews(item.symbol);
+        };
+
+        const highClass = Math.abs(cc.best.r) >= 0.65 ? "pill-corr pill-high" : "pill-corr";
+        const lagLabel = cc.best.lag === 0 ? "0d" : (cc.best.lag > 0 ? `+${cc.best.lag}d` : `${cc.best.lag}d`);
+
+        tr.innerHTML = `
+          <td>
+            <div class="ticker-main">${item.symbol} <span style="color:#64748b;font-weight:400">/USD</span></div>
+            <div class="ticker-sub">${item.thesis}</div>
+          </td>
+          <td>$${d.price.toFixed(2)}</td>
+          <td style="color:${pct >= 0 ? '#f8fafc' : '#dc2626'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</td>
+          <td><span class="pill-corr">${cc.rZero.toFixed(2)}</span></td>
+          <td><span class="${highClass}">${cc.best.r.toFixed(2)}</span></td>
+          <td>${lagLabel}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (topAsym) {
+        const l = topAsym.cc.best.lag;
+        const lStr = l === 0 ? "0 pregões" : (l > 0 ? `+${l} pregões` : `${l} pregões`);
+        document.getElementById("kpiTopAsset").textContent = `${topAsym.item.symbol} (${lStr})`;
+        document.getElementById("kpiTopSub").textContent = `Pico r = ${topAsym.cc.best.r.toFixed(2)} vs r(0) = ${topAsym.cc.rZero.toFixed(2)}`;
+      }
+
+      const avgZ = zScores.length ? zScores.reduce((a, b) => a + b, 0) / zScores.length : 0;
+      document.getElementById("kpiZScore").textContent = `${avgZ >= 0 ? '+' : ''}${avgZ.toFixed(2)} σ`;
+      document.getElementById("kpiZSub").textContent = avgZ < -0.5
+        ? "Compressão de volatilidade"
+        : (avgZ > 0.8 ? "Expansão de choque macro" : "Volatilidade em equilíbrio");
+
+      inspectSelected(benchSym, benchRet, maxLag);
+    }
+
+    function inspectSelected(benchSym, benchRet, maxLag) {
+      const d = marketData[selectedSymbol] || marketData[benchSym];
+      if (!d) return;
+
+      const ret = toLogReturns(d.closes);
+      const cc = crossCorrelation(benchRet, ret, maxLag);
+      const { kama, er } = computeKAMA(d.closes);
+      const z = computeVolatilityZScore(ret);
+
+      document.getElementById("kpiEr").textContent = `${(er * 100).toFixed(1)}%`;
+      document.getElementById("kpiErSub").textContent = er > 0.45
+        ? "Tendência direcional limpa"
+        : "Ruído / consolidação lateral";
+
+      document.getElementById("ccTitle").textContent = `CROSS-CORRELATION: ${selectedSymbol} vs ${benchSym}`;
+      document.getElementById("ccPeak").textContent = `Pico r = ${cc.best.r.toFixed(3)} (Lag ${cc.best.lag}d)`;
+      document.getElementById("kamaTitle").textContent = `SÉRIE NORMALIZADA & KAMA (${selectedSymbol})`;
+
+      drawCCChart(cc.profile, cc.best.lag);
+      drawKamaChart(d.closes, kama);
+
+      const regimeDesc = cc.best.lag === 0
+        ? "Acoplamento síncrono (Lag 0 predominante)"
+        : (cc.best.lag > 0
+            ? `Ativo reage com atraso de +${cc.best.lag} pregões`
+            : `Ativo antecipa o benchmark em ${cc.best.lag} pregões`);
+
+      document.getElementById("opReadout").innerHTML =
+        `<strong style="color:#dc2626">LEITURA OPERACIONAL DO MOTOR (${selectedSymbol}):</strong> ${regimeDesc} (r = ${cc.best.r.toFixed(2)}). ` +
+        `Volatilidade local em ${z >= 0 ? '+' : ''}${z.toFixed(2)}&sigma; e Efficiency Ratio (KAMA) em ${(er * 100).toFixed(1)}%.`;
+    }
+
+    function drawCCChart(profile, bestLag) {
+      const canvas = document.getElementById("ccCanvas");
+      const wrap = canvas.parentElement;
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrap.clientWidth || 320;
+      const h = wrap.clientHeight || 195;
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const midY = h * 0.55;
+      ctx.strokeStyle = "#1f1f29";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(10, midY);
+      ctx.lineTo(w - 10, midY);
+      ctx.stroke();
+
+      const barW = (w - 28) / profile.length;
+      profile.forEach((pt, idx) => {
+        const x = 14 + idx * barW + barW * 0.18;
+        const bw = barW * 0.64;
+        const barH = pt.r * (h * 0.42);
+
+        if (pt.lag === bestLag) {
+          ctx.fillStyle = "#dc2626";
+        } else if (pt.r >= 0) {
+          ctx.fillStyle = "rgba(248, 250, 252, 0.34)";
+        } else {
+          ctx.fillStyle = "rgba(153, 27, 27, 0.5)";
+        }
+
+        if (barH >= 0) {
+          ctx.fillRect(x, midY - barH, bw, barH);
+        } else {
+          ctx.fillRect(x, midY, bw, Math.abs(barH));
+        }
+
+        if (pt.lag === 0 || pt.lag === bestLag || idx === 0 || idx === profile.length - 1) {
+          ctx.fillStyle = pt.lag === bestLag ? "#dc2626" : "#94a3b8";
+          ctx.font = "10px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(pt.lag, x + bw / 2, h - 6);
+        }
+      });
+    }
+
+    function drawKamaChart(prices, kama) {
+      const canvas = document.getElementById("kamaCanvas");
+      const wrap = canvas.parentElement;
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrap.clientWidth || 320;
+      const h = wrap.clientHeight || 195;
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const sliceP = prices.slice(-60);
+      const sliceK = kama.slice(-60);
+      const all = sliceP.concat(sliceK);
+      const min = Math.min(...all);
+      const max = Math.max(...all);
+      const span = max - min || 1;
+
+      const toX = i => 12 + (i / (sliceP.length - 1)) * (w - 24);
+      const toY = v => (h - 18) - ((v - min) / span) * (h - 32);
+
+      // Linha de Preço em Branco Nuvem
+      ctx.strokeStyle = "rgba(248, 250, 252, 0.85)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      sliceP.forEach((v, i) => {
+        if (i === 0) ctx.moveTo(toX(i), toY(v));
+        else ctx.lineTo(toX(i), toY(v));
+      });
+      ctx.stroke();
+
+      // Linha KAMA Adaptativa em Vermelho Sangue
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      sliceK.forEach((v, i) => {
+        if (i === 0) ctx.moveTo(toX(i), toY(v));
+        else ctx.lineTo(toX(i), toY(v));
+      });
+      ctx.stroke();
+    }
+
+    async function fetchGoogleNews(symbol) {
+      const item = VANGUARD_2027.find(x => x.symbol === symbol) || VANGUARD_2027[0];
+      const q = item.query;
+      document.getElementById("newsQueryTag").textContent = `QUERY: ${q.toUpperCase()}`;
+
+      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
+
+      const container = document.getElementById("newsFeed");
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(proxyUrl, { signal: controller.signal });
+        clearTimeout(timer);
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(xmlText, "text/xml");
+        const items = Array.from(xml.querySelectorAll("item")).slice(0, 4);
+
+        if (items.length > 0) {
+          container.innerHTML = items.map(node => {
+            const title = node.querySelector("title")?.textContent || "Manchete Macro";
+            const link = node.querySelector("link")?.textContent || "#";
+            const pubDate = node.querySelector("pubDate")?.textContent?.slice(0, 16) || "GOOGLE NEWS";
+            const source = node.querySelector("source")?.textContent || "RSS LIVE";
+            return `
+              <a class="news-item" href="${link}" target="_blank" rel="noopener noreferrer">
+                <div class="news-meta"><span>${source.toUpperCase()} // ${symbol}</span><span>${pubDate}</span></div>
+                <div class="news-title">${title}</div>
+              </a>
+            `;
+          }).join("");
+          return;
+        }
+      } catch (e) {
+        // Fallback direto para pesquisa no Google News
+      }
+
+      container.innerHTML = `
+        <a class="news-item" href="https://news.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">
+          <div class="news-meta"><span>GOOGLE NEWS DIRETO // ${symbol}</span><span>ABRIR FEED AO VIVO &#8599;</span></div>
+          <div class="news-title">Consultar manchetes públicas em tempo real para: "${q}"</div>
+        </a>
+        <div class="news-item">
+          <div class="news-meta"><span>CONTEXTO TESE 2027 // ${symbol}</span><span>SINAL MACRO</span></div>
+          <div class="news-title">${item.thesis} — Monitoramento ativo de fluxo institucional e assimetria de resposta.</div>
+        </div>
+      `;
+    }
+
+    async function addCustomTicker() {
+      const input = document.getElementById("customTicker");
+      const sym = input.value.trim().toUpperCase();
+      if (!sym) {
+        showNotice("Digite um ticker válido (ex: VXUS, VNQ, BND, VGSH).");
+        return;
+      }
+      if (!VANGUARD_2027.some(x => x.symbol === sym)) {
+        VANGUARD_2027.push({
+          symbol: sym,
+          name: `Ativo Injetado (${sym})`,
+          thesis: "Vetor Customizado via Yahoo Finance",
+          regime: "ALL",
+          query: `${sym} Vanguard ETF market outlook 2027`,
+          fallbackPrice: 115.00
+        });
+      }
+      selectedSymbol = sym;
+      input.value = "";
+      showNotice(`Ticker ${sym} adicionado à matriz 2027.`);
+      await refreshAll();
+    }
+
+    function exportCSV() {
+      const benchSym = document.getElementById("benchmarkSelect").value;
+      const maxLag = parseInt(document.getElementById("lagSelect").value, 10);
+      const benchRet = toLogReturns(marketData[benchSym].closes);
+      let csv = "ETF,Tese_2027,Preco_USD,Corr_Lag0,Pico_Corr,Lag_Otimo\n";
+      VANGUARD_2027.forEach(item => {
+        const d = marketData[item.symbol];
+        if (!d) return;
+        const cc = crossCorrelation(benchRet, toLogReturns(d.closes), maxLag);
+        csv += `${item.symbol},"${item.thesis}",${d.price.toFixed(2)},${cc.rZero.toFixed(3)},${cc.best.r.toFixed(3)},${cc.best.lag}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "infraheat_pro_vanguard_2027.csv";
+      a.click();
+      showNotice("Relatório CSV exportado.");
+    }
+
+    window.addEventListener("resize", () => recomputeAll());
+    window.onload = function () {
+      refreshAll();
+    };
+  </script>
+</body>
+</html>
+```
